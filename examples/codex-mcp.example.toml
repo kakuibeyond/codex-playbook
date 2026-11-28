@@ -1,0 +1,10 @@
+# 配置结构示例：替换占位符后合并至本机 ~/.codex/config.toml，勿整体覆盖已有配置。
+# 本地 Node 的绝对路径可通过 command -v node 获取。
+[mcp_servers.place-list]
+command = "/ABSOLUTE/PATH/TO/node"
+args = ["/ABSOLUTE/PATH/TO/test-codex/mcp/server.mjs"]
+
+# 高德 URL 中必须使用实际 Key；含 Key 的配置只留在本机，不能提交。
+# 此处不使用 ${AMAP_KEY}，不假定 Codex 对 TOML 字符串做 shell 展开。
+[mcp_servers.amap]
+url = "https://mcp.amap.com/mcp?key=REPLACE_WITH_PRIVATE_KEY"

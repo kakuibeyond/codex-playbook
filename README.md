@@ -2,7 +2,7 @@
 
 一个用于体验 Codex 开发协作的轻量网页示例项目，按名称查找城市中的公园、书店和小店。
 
-项目使用本地样例数据，无账号、外部 API、数据库和 npm 依赖。
+页面使用本地样例数据，无账号、外部 API、数据库和 npm 依赖；可选 MCP 工具在 `mcp/` 单独安装依赖。
 
 ## 当前功能
 
@@ -48,6 +48,11 @@ bash scripts/dev.sh stop
 | `docs/tasks/city-filter/` | 城市筛选需求、计划、验证与交接记录 |
 | `docs/handoff.template.md` | 工作交接模板 |
 | `AGENTS.md` | 开发协作约定 |
+| `.agents/skills/check-place-list/` | 项目页面检查 Skill |
+| `examples/user-skills/check-handoff/` | 个人 Skill 演示源文件 |
+| `mcp/` | 本地只读 MCP 服务、演示客户端与协议测试 |
+| `examples/codex-mcp.example.toml` | 本地与高德 MCP 脱敏配置模板 |
+| `docs/tasks/extensions/` | 扩展能力计划、用法与验证 |
 
 ## 检查
 
@@ -68,3 +73,17 @@ node --test --test-reporter=spec tests/*.test.mjs
 - 在任务分支提交，切换分支前保存已有工作
 
 `main` 保存名称搜索基础版本，城市筛选在 `codex/city-filter` 分支开发，两个分支共用同一网址，切换后刷新页面。
+
+## 可选扩展能力
+
+Node.js 22+ 环境，在仓库根目录执行：
+
+```bash
+npm --prefix mcp ci
+npm --prefix mcp test
+npm --prefix mcp run demo
+```
+
+`query_places` 复用页面筛选函数，只读取固定虚构样例。接入 Codex、个人 Skill 安装与高德配置见 [扩展能力说明](docs/tasks/extensions/usage.md)。
+
+`codex/lesson-5-extensions` 从城市筛选分支创建，维护 Skill、MCP 和配置示例；切回其他分支前先保存新增工作。
