@@ -2,6 +2,7 @@ import { places } from './places.mjs';
 
 export function mountPlaceList(filterPlaces) {
   const keyword = document.querySelector('#keyword');
+  const city = document.querySelector('#city');
   const form = document.querySelector('#filters');
   const list = document.querySelector('#places');
   const empty = document.querySelector('#empty');
@@ -10,6 +11,7 @@ export function mountPlaceList(filterPlaces) {
   function render() {
     const results = filterPlaces(places, {
       keyword: keyword.value,
+      city: city?.value ?? '',
     });
     const cards = results.map((place) => {
       const item = document.createElement('li');
@@ -36,8 +38,10 @@ export function mountPlaceList(filterPlaces) {
 
   form.addEventListener('submit', (event) => event.preventDefault());
   keyword.addEventListener('input', render);
+  city?.addEventListener('change', render);
   document.querySelector('#clear').addEventListener('click', () => {
     keyword.value = '';
+    if (city) city.value = '';
     render();
     keyword.focus();
   });

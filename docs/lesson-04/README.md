@@ -32,7 +32,7 @@ python3 -m http.server 8764 --bind 127.0.0.1 --directory exercises/place-list
 node --test --test-reporter=spec tests/lesson-04/*.test.mjs
 ```
 
-`main` 包含 4 项名称搜索检查，功能分支应补充城市与组合筛选检查，并操作页面验证结果数、空状态、条件保留和清除恢复。
+`main` 包含 4 项名称搜索检查，本功能分支包含 10 项逻辑测试，并通过 8 项页面状态检查，详见 [检查结果](verification.md)。
 
 ## 项目资料
 
@@ -40,6 +40,8 @@ node --test --test-reporter=spec tests/lesson-04/*.test.mjs
 - `handoff.template.md`：会话延续、交接时的记录模板
 - `exercises/place-list/`：当前分支的唯一页面
 - `tests/lesson-04/`：与当前分支功能对应的检查
-- 实施时新增 `plan.md` 和 `verification.md`，保存任务计划与实际检查结果
+- `plan.md`：实现与自动化测试计划
+- `verification.md`：实际检查结果与未验证范围
+- `handoff.md`：完成状态、人工核验待办与继续入口
 
 第 5 课可将稳定的页面检查步骤整理为 Skill。

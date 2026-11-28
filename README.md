@@ -27,7 +27,7 @@ Hue Vault 完整业务项目在相邻的 `../hue-vault/` 仓库维护。
 
 在仓库根目录启动 `python3 -m http.server 8764 --bind 127.0.0.1 --directory exercises/place-list`，打开 <http://127.0.0.1:8764/>。
 
-运行 `node --test --test-reporter=spec tests/lesson-04/*.test.mjs` 检查当前分支；基线含 4 项检查，功能实现时补充城市筛选与页面验证。
+运行 `node --test --test-reporter=spec tests/lesson-04/*.test.mjs` 检查当前分支；本功能分支的 10 项逻辑测试、8 项页面状态检查已通过，详见 [检查结果](docs/lesson-04/verification.md)。
 
 ## 后续目录约定
 

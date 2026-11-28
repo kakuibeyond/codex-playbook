@@ -24,3 +24,25 @@ test('无匹配与空数据均返回空列表', () => {
   assert.deepEqual(filterPlaces(places, { keyword: '不存在' }), []);
   assert.deepEqual(filterPlaces([], { keyword: '公园' }), []);
 });
+
+test('城市条件精确匹配', () => {
+  assert.deepEqual(ids(filterPlaces(places, { city: '杭州' })), ['a', 'b']);
+  assert.deepEqual(filterPlaces(places, { city: '杭' }), []);
+});
+test('城市与关键词取交集', () => {
+  assert.deepEqual(ids(filterPlaces(places, { city: '南京', keyword: '公园' })), ['c']);
+});
+test('组合无匹配时不保留旧结果', () => {
+  filterPlaces(places, { city: '杭州', keyword: '公园' });
+  assert.deepEqual(filterPlaces(places, { city: '苏州', keyword: '公园' }), []);
+});
+test('回到全部城市仍保留关键词', () => {
+  assert.deepEqual(ids(filterPlaces(places, { city: '', keyword: '公园' })), ['a', 'c']);
+});
+test('反复切换条件不修改原始数据', () => {
+  const before = structuredClone(places);
+  filterPlaces(places, { city: '杭州' });
+  filterPlaces(places, { city: '南京', keyword: '公园' });
+  assert.deepEqual(places, before);
+  assert.deepEqual(ids(filterPlaces(places)), ['a', 'b', 'c', 'd']);
+});
