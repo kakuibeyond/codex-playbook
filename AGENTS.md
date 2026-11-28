@@ -3,7 +3,7 @@
 - 开始前阅读 `README.md` 与 `docs/tasks/` 中当前任务的说明，确认工作目录、分支和未提交改动
 - 页面位于 `src/`，使用本地样例数据，沿用现有样式与依赖约束
 - 涉及多步实现时先保存实现与自动化测试计划，遇到影响行为的方案分歧先明确选择
-- 统一通过 `bash scripts/dev.sh start|stop|restart|status` 管理服务，使用指定端口时每次传入相同的 PORT
+- 统一通过 `scripts/dev.sh` 管理服务，使用 `start`、`stop`、`restart` 或 `status` 参数，例如 `bash scripts/dev.sh start`，指定端口时每次传入相同的 PORT
 - 修改后运行 `node --test --test-reporter=spec tests/*.test.mjs`，并按任务完成条件操作页面验证
 - 结果说明包含变更范围、页面入口、实际检查结果和未验证事项
 - 项目用途与运行方式变化时同步更新 README，任务决策、计划、反馈和交接资料保存到 `docs/tasks/`
