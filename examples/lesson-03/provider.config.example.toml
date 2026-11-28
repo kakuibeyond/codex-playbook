@@ -1,0 +1,11 @@
+# 教学模板：需填写真实服务信息，不是可直接连接的配置
+# 适用条件：Responses 协议、工具调用、环境变量 API Key 认证
+# 填写后的服务商设置放在个人配置层，不放入项目 .codex/config.toml
+model = "REPLACE_WITH_MODEL_ID"
+model_provider = "course_provider"
+
+[model_providers.course_provider]
+name = "Course provider"
+base_url = "https://provider.example.invalid/v1"
+wire_api = "responses"
+env_key = "COURSE_PROVIDER_API_KEY"
