@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { filterPlaces } from '../../exercises/place-list/filter.mjs';
+import { filterPlaces } from '../src/filter.mjs';
 
 // Independent fixtures: expected IDs express the contract, not the implementation.
 const places = Object.freeze([

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { filterPlaces } from '../../exercises/place-list/filter.mjs';
+import { filterPlaces } from '../src/filter.mjs';
 
 test('南京 + 公园只返回南京的公园', () => {
   const places = [

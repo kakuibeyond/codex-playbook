@@ -1,55 +1,70 @@
-# Codex 课程练习仓库
+# 城市漫游 · 地点清单
 
-本仓库承载第 3—6 课 Codex 工具实践及后续工程方法的独立练习，所有练习从本目录启动 Codex。
+一个用于体验 Codex 开发协作的轻量网页示例项目，按名称查找城市中的公园、书店和小店。
 
-Hue Vault 完整业务项目在相邻的 `../hue-vault/` 仓库维护。
+项目使用本地样例数据，无账号、外部 API、数据库和 npm 依赖。
 
-## 当前内容
+## 当前功能
 
-- `README.md`：练习入口、目录约定与准备状态
-- `AGENTS.md`：练习仓库的协作与验证规则
-- `.gitignore`：本地密钥、运行产物和依赖的忽略规则
+- 展示杭州、南京、苏州的 6 个虚构地点
+- 按名称即时搜索，自动忽略首尾空白与英文大小写
+- 按城市筛选，城市与名称同时满足才显示对应地点
+- 显示匹配数量，无匹配时展示空提示
+- 切回全部城市保留名称搜索，清除全部筛选后恢复全部地点
+- 支持窄屏布局
 
-第 3 课资源已准备：
+## 启动与停止
 
-- `docs/lesson-03/connection-check.md`：从仓库根目录交给 Codex 执行的固定只读检查任务
-- `docs/lesson-03/environment-record.template.md`：记录配置 A、B 与恢复 A 的脱敏检查结果
-- `examples/lesson-03/provider.config.example.toml`：自定义服务商字段模板，需替换占位值并放入个人配置层
+需要 Bash、Python 3.9+；运行测试另需 Node.js 22+，脚本适用于 macOS 与 Linux。
 
-第 3 课模板不包含有效凭据，不能直接连接服务。
+```bash
+bash scripts/dev.sh start
+bash scripts/dev.sh status
+bash scripts/dev.sh restart
+bash scripts/dev.sh stop
+```
 
-第 4 课资源已准备，入口见 [地点清单练习](docs/lesson-04/README.md)：
+启动后打开 <http://127.0.0.1:8764/>，脚本后台运行服务，关闭启动终端后仍可访问。
 
-- `exercises/place-list/`：唯一页面，`main` 为名称搜索基线，城市筛选在功能分支完成
-- `tests/lesson-04/`：当前分支功能对应的自动化检查
-- `docs/lesson-04/`：任务输入、启动说明、计划与验收记录、交接模板
-- `codex/lesson-04-city-filter`：备课完成分支，课堂重演从 `main` 新建练习分支
+默认端口为 8764，端口占用时不会停止其他服务，可改用 `PORT=8765 bash scripts/dev.sh start`，后续 status、restart、stop 使用同一个 PORT。
 
-在仓库根目录启动 `python3 -m http.server 8764 --bind 127.0.0.1 --directory exercises/place-list`，打开 <http://127.0.0.1:8764/>。
+重复 start 不创建第二个服务；stop 在未运行时也可执行，服务日志与运行状态保存在 `artifacts/runtime/<端口>/`，不提交到 Git。
 
-运行 `node --test --test-reporter=spec tests/lesson-04/*.test.mjs` 检查当前分支；本功能分支的 10 项逻辑测试、8 项页面状态检查已通过，详见 [检查结果](docs/lesson-04/verification.md)。
+脚本依据自身位置定位项目，也可在其他目录通过脚本的绝对路径执行。
 
-## 后续目录约定
+## 代码与资料索引
 
-以下包含已创建与后续计划位置，具体实现以本页“当前内容”为准。
-
-| 目录 | 用途 |
+| 路径 | 内容 |
 |---|---|
-| `exercises/` | 基础任务与后续工程方法练习 |
-| `.agents/skills/` | 随仓库共享的项目级 Skills |
-| `examples/user-skills/` | 个人级 Skill 演示源文件与安装说明 |
-| `.codex/` | 无密钥的项目配置与项目 Hook 资源 |
-| `mcp/` | 本地开发的 MCP 服务 |
-| `scripts/` | 检查与非交互执行脚本 |
-| `tests/` | 自动检查与固定样例 |
-| `docs/` | 练习要求、接入说明、检查清单和脱敏记录 |
-| `artifacts/` | 本机执行事件、临时报告等运行产物，默认不提交 |
+| `src/index.html` | 页面结构、搜索与城市控件 |
+| `src/styles.css` | 页面样式与窄屏布局 |
+| `src/places.mjs` | 本地地点样例 |
+| `src/filter.mjs` | 条件筛选规则 |
+| `src/view.mjs` | 控件事件、卡片、数量与空状态 |
+| `src/app.mjs` | 页面入口 |
+| `scripts/dev.sh` | 启动、停止、重启和状态查询入口 |
+| `scripts/dev_server.py` | 本地静态服务、进程身份校验与运行记录 |
+| `tests/` | 筛选规则与服务生命周期检查 |
+| `docs/tasks/city-filter/` | 城市筛选需求、计划、验证与交接记录 |
+| `docs/handoff.template.md` | 工作交接模板 |
+| `AGENTS.md` | 开发协作约定 |
 
-## 使用与准备状态
+## 检查
 
-- 在 Codex 中直接打开本仓库，核对工作目录后开始练习
-- 工具安装与模型接入对应第 3 课，基础操作对应第 4 课，Skills 和 MCP 对应第 5 课，项目协作对应第 6 课
-- 外部高德 MCP 使用单独准备的 Key，配置通过环境变量或本机私有配置注入，示例与记录完成脱敏
-- GitHub 插件练习需要另行准备练习远端仓库与授权，当前未设置远端
-- Worktree 演示前先准备并提交可运行的练习基线，再从该基线创建工作树
-- 第 4 课已具备启动与检查入口，MCP 服务、Skills、Hooks 和 GitHub 远端在后续课次准备
+```bash
+node --test --test-reporter=spec tests/*.test.mjs
+```
+
+当前包含 10 项筛选测试和 4 项服务脚本集成测试，脚本测试使用临时目录和独立端口，不占用正在使用的项目服务。
+
+页面另有 8 项状态检查，记录见 [城市筛选检查结果](docs/tasks/city-filter/verification.md)。
+
+## 开发协作
+
+- 开始前阅读 README、AGENTS.md 与当前任务文档，确认分支和已有改动
+- 先明确目标、约束和完成条件，再保存实现与测试计划
+- 完成修改后运行测试，并打开页面核对关键交互
+- 将实际结果、未验证事项和待办记录到任务文档
+- 在任务分支提交，切换分支前保存已有工作
+
+`main` 保存名称搜索基础版本，城市筛选在 `codex/city-filter` 分支开发，两个分支共用同一网址，切换后刷新页面。
