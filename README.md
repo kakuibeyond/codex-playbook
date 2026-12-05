@@ -60,7 +60,7 @@ bash scripts/dev.sh stop
 node --test --test-reporter=spec tests/*.test.mjs
 ```
 
-当前包含 10 项筛选测试和 4 项服务脚本集成测试，脚本测试使用临时目录和独立端口，不占用正在使用的项目服务。
+当前包含 10 项筛选测试、4 项服务脚本集成测试和 2 项启动 Hook 脚本测试，脚本测试使用临时目录和独立端口，不占用正在使用的项目服务。
 
 页面另有 8 项状态检查，记录见 [城市筛选检查结果](docs/tasks/city-filter/verification.md)。
 
@@ -87,3 +87,29 @@ npm --prefix mcp run demo
 `query_places` 复用页面筛选函数，只读取固定虚构样例。接入 Codex、个人 Skill 安装与高德配置见 [扩展能力说明](docs/tasks/extensions/usage.md)。
 
 `codex/lesson-5-extensions` 从城市筛选分支创建，维护 Skill、MCP 和配置示例；切回其他分支前先保存新增工作。
+
+
+## 本地任务协作练习
+
+`codex/lesson-6-practice` 基于扩展能力分支，保存类别筛选的起始任务和配套检查资源，类别功能待实现。
+
+| 路径 | 用途 |
+|---|---|
+| `docs/tasks/category-filter/task.md` | 类别筛选规则、验收与影响范围 |
+| `docs/tasks/category-filter/check-prompt.md` | 非交互规则检查的固定输入 |
+| `.codex/hooks.json` | SessionStart 事件配置 |
+| `.codex/hooks/session_context.py` | 只读 Git 环境上下文脚本 |
+| `scripts/check-with-codex.sh` | 固定输入执行入口与独立报告目录 |
+| `tests/session-context.test.mjs` | Hook 输出与错误输入检查 |
+
+新建工作树以此分支为起点，确认任务与脚本齐全；原目录与新目录启动服务时使用不同 PORT，例如新目录使用 8766，停止时沿用相同端口。本地 MCP 的启动路径也须对应实际要检查的目录。
+
+Hook 要求 Python 3.9+ 与 Git。项目层受信任后，在 Codex Hooks 设置或 CLI `/hooks` 中审阅并信任定义，然后启动匹配的新会话。配置仅匹配 startup、resume、fork，单独运行脚本不能证明 Codex 已触发 Hook。
+
+非交互检查需要已认证、模型可用的 Codex CLI，在仓库根目录执行：
+
+```bash
+bash scripts/check-with-codex.sh
+```
+
+脚本以只读权限运行筛选测试与源码检查，每次将事件、报告、诊断和退出状态保存到 `artifacts/codex-check.*`。这些文件不提交，用完清理。退出码反映进程状态，业务是否满足要求以报告与实际验证为准；浏览器未运行时页面行为属于未验证。

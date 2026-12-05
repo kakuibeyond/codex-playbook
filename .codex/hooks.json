@@ -1,0 +1,13 @@
+{
+  "hooks": {
+    "SessionStart": [{
+      "matcher": "^(startup|resume|fork)$",
+      "hooks": [{
+        "type": "command",
+        "command": "python3 \"$(git rev-parse --show-toplevel)/.codex/hooks/session_context.py\"",
+        "timeout": 10,
+        "statusMessage": "读取当前工作目录与 Git 状态"
+      }]
+    }]
+  }
+}
