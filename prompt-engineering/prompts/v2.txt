@@ -1,0 +1,4 @@
+任务：将输入记录按 score 降序排列
+输入域：score 为有限数字或 null
+规则：null 置后，0 有效，同分及多个 null 保持输入顺序
+输出：只返回排序后的 ID JSON 数组，不添加解释或 Markdown 围栏

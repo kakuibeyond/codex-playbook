@@ -113,3 +113,14 @@ bash scripts/check-with-codex.sh
 ```
 
 脚本以只读权限运行筛选测试与源码检查，每次将事件、报告、诊断和退出状态保存到 `artifacts/codex-check.*`。这些文件不提交，用完清理。退出码反映进程状态，业务是否满足要求以报告与实际验证为准；浏览器未运行时页面行为属于未验证。
+
+## 提示词工程练习
+
+`prompt-engineering/` 包含消息列表、工具调用循环和提示词对照三个独立 Python 示例，详见 [运行说明](prompt-engineering/README.md)。
+
+- `demo_messages.py`：展示 system、developer、user、assistant 消息与最终回复
+- `demo_tools.py`：终端交互输入问题，展示工具定义、参数校验、tool 消息回填与循环终止，支持追问和清空历史
+- `compare_prompts.py`：固定输入和验收规则，对照两种提示词结构
+- `prompts/v1.txt`、`prompts/v2.txt`：随 Git 保存的提示词版本
+- 配置统一读取仓库根目录 `.env`，该文件已被 `.gitignore` 排除；`.env.example` 仅提供空密钥模板
+- 独立虚拟环境在 `prompt-engineering/.venv/`，不会影响地点清单与 MCP 的依赖
