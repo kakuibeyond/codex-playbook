@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>城市漫游 · 地点清单</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+  
+</head>
+<body>
+  <main><fieldset><legend>仅隔离验收页</legend>
+<button id="hold" type="button">挂起下一次</button><button id="release" type="button">释放生成</button>
+<button id="fail" type="button">生成失败一次</button><button id="fail-download" type="button">下载失败一次</button>
+<button id="special" type="button">特殊字符样例</button><button id="normal" type="button">恢复样例</button>
+<button id="invalid" type="button">非文本字段</button><button id="missing" type="button">缺失字段</button><button id="null" type="button">空值字段</button>
+<p id="test-count" role="status"></p></fieldset>
+    <header>
+      <p class="eyebrow">CITY NOTES / 城市漫游</p>
+      <h1>下一站，去哪里</h1>
+      <p class="intro">公园、书店和街角小店，找到此刻想去的地方。</p>
+    </header>
+    <form id="filters" class="filters" role="search" aria-label="筛选地点">
+      <div class="field search-field">
+        <label for="keyword">地点名称</label>
+        <input id="keyword" type="search" placeholder="试试搜索“公园”" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="city">城市</label>
+        <select id="city">
+          <option value="">全部城市</option>
+          <option>杭州</option><option>南京</option><option>苏州</option>
+        </select>
+      </div>
+      <button id="clear" type="button">清除全部筛选</button>
+    </form>
+    <section aria-label="地点结果">
+      <div class="results-heading"><h2>地点清单</h2><p id="count" role="status" aria-live="polite"></p><button id="export" type="button">导出 CSV</button></div>
+      <p id="export-status" class="export-status" role="status" aria-live="polite" aria-atomic="true"></p>
+      <ul id="places" class="place-grid"></ul>
+      <div id="empty" class="empty" hidden><h2>没有匹配的地点</h2><p>换个关键词，或清除筛选再看看。</p></div>
+    </section>
+    <footer>6 个虚构地点 · 本地练习样例</footer>
+  </main>
+<script type="module">
+import { mountPlaceList } from '/view.mjs';
+import { filterPlaces } from '/filter.mjs';
+import { places } from '/places.mjs';
+import { toCsv } from '/csv.mjs';
+import { downloadCsv } from '/download.mjs';
+const data = structuredClone(places);
+let mode = ''; let release; let downloadFailure = false; let generated = 0; let downloaded = 0;
+const update = () => document.querySelector('#test-count').textContent = `生成 ${generated} 次，下载 ${downloaded} 次`;
+const view = mountPlaceList(filterPlaces, { data,
+  generate(rows) {
+    generated++; update();
+    const next = mode; mode = '';
+    if (next === 'fail') throw Error('injected generation failure');
+    if (next === 'hold') return new Promise(resolve => { release = () => resolve(toCsv(rows)); });
+    return toCsv(rows);
+  },
+  download(text) {
+    if (downloadFailure) { downloadFailure = false; throw Error('injected download failure'); }
+    downloadCsv(text); downloaded++; update();
+  }
+});
+document.querySelector('#hold').onclick = () => mode = 'hold';
+document.querySelector('#release').onclick = () => { release?.(); release = undefined; };
+document.querySelector('#fail').onclick = () => mode = 'fail';
+document.querySelector('#fail-download').onclick = () => downloadFailure = true;
+document.querySelector('#special').onclick = () => {
+  data.splice(0, data.length, {id:'special',name:' 书店,"甲" ',city:'杭州',category:'茶\n室\r楼'}, {id:'empty',name:'',city:'',category:''});
+  document.querySelector('#clear').click();
+};
+document.querySelector('#normal').onclick = () => {data.splice(0,data.length,...structuredClone(places));document.querySelector('#clear').click();};
+for (const [id,value] of [['invalid',42],['missing',undefined],['null',null]]) {
+  document.querySelector('#'+id).onclick = () => { data[0].category = value; view.render(); };
+}
+update();
+</script></body>
+</html>

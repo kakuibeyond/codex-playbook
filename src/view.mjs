@@ -1,6 +1,7 @@
 import { places } from './places.mjs';
+import { createExportController } from './export-controller.mjs';
 
-export function mountPlaceList(filterPlaces) {
+export function mountPlaceList(filterPlaces, { data = places, generate, download } = {}) {
   const keyword = document.querySelector('#keyword');
   const city = document.querySelector('#city');
   const form = document.querySelector('#filters');
@@ -8,11 +9,26 @@ export function mountPlaceList(filterPlaces) {
   const empty = document.querySelector('#empty');
   const count = document.querySelector('#count');
 
+  const exportButton = document.querySelector('#export');
+  const exportStatus = document.querySelector('#export-status');
+  let currentCount = 0;
+  const getResults = () => filterPlaces(data, {
+    keyword: keyword.value,
+    city: city?.value ?? '',
+  });
+  function renderExport({ busy, error }) {
+    exportButton.disabled = busy || currentCount === 0;
+    exportButton.textContent = busy ? '生成中…' : '导出 CSV';
+    exportStatus.textContent = error || (busy ? '正在生成 CSV…' : '');
+    exportStatus.classList.toggle('error', Boolean(error));
+  }
+  const exporter = createExportController({ getResults, generate, download, onChange: renderExport });
+  exportButton.addEventListener('click', () => exporter.run());
+
   function render() {
-    const results = filterPlaces(places, {
-      keyword: keyword.value,
-      city: city?.value ?? '',
-    });
+    const results = getResults();
+    currentCount = results.length;
+    renderExport(exporter.getState());
     const cards = results.map((place) => {
       const item = document.createElement('li');
       item.className = 'place-card';
@@ -46,4 +62,5 @@ export function mountPlaceList(filterPlaces) {
     keyword.focus();
   });
   render();
+  return { exporter, render };
 }

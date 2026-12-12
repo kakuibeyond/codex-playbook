@@ -16,6 +16,12 @@
     if (document.querySelector('#count').textContent !== `${expected.length} 个地点`) {
       throw new Error(`${name}: count mismatch`);
     }
+    if (document.querySelector('#export').disabled !== (expected.length === 0)) {
+      throw new Error(`${name}: export disabled state mismatch`);
+    }
+    if (document.querySelector('#export-status').textContent !== '') {
+      throw new Error(`${name}: unexpected export error`);
+    }
     report.push({ name, result: 'pass', ids: actual });
   }
   function set(element, value, event) {

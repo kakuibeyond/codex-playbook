@@ -31,7 +31,8 @@
       <button id="clear" type="button">清除全部筛选</button>
     </form>
     <section aria-label="地点结果">
-      <div class="results-heading"><h2>地点清单</h2><p id="count" role="status" aria-live="polite"></p></div>
+      <div class="results-heading"><h2>地点清单</h2><p id="count" role="status" aria-live="polite"></p><button id="export" type="button">导出 CSV</button></div>
+      <p id="export-status" class="export-status" role="status" aria-live="polite" aria-atomic="true"></p>
       <ul id="places" class="place-grid"></ul>
       <div id="empty" class="empty" hidden><h2>没有匹配的地点</h2><p>换个关键词，或清除筛选再看看。</p></div>
     </section>

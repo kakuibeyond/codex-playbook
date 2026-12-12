@@ -41,3 +41,9 @@ footer { margin-top: 24px; color: #52657b; font-size: 12px; }
   .field { min-width: 0; flex-grow: 1; }
   .place-grid { grid-template-columns: 1fr; }
 }
+
+.results-heading { flex-wrap: wrap; gap: 12px; }
+.export-status { margin: 0 0 14px; color: #52657b; }
+.export-status:empty { display: none; }
+.export-status.error { color: #a32222; }
+button:disabled { cursor: not-allowed; background: #dce4ee; border-color: #bdcbe0; color: #52657b; }

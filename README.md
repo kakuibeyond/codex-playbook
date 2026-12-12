@@ -12,6 +12,11 @@
 - 显示匹配数量，无匹配时展示空提示
 - 切回全部城市保留名称搜索，清除全部筛选后恢复全部地点
 - 支持窄屏布局
+- 点击“导出 CSV”下载当时全部匹配结果，保持列表顺序，字段为 name、city、category
+- 文件建议名 places.csv，UTF-8 带 BOM，记录使用 CRLF；逗号、引号和字段内换行按 CSV 规则转义
+- 零结果禁用导出；生成期间防重复，筛选与清除仍可用，当前下载保持点击快照
+- 可检测失败提示“导出失败，请重试”；修改或清除筛选保留提示，下次有效导出开始清除并读取新结果
+- 必需字段缺失、null 或非文本时整次失败；空字符串合法。页面只能确认下载发起，不能确认用户最终保存
 
 ## 启动与停止
 
@@ -42,6 +47,8 @@ bash scripts/dev.sh stop
 | `src/filter.mjs` | 条件筛选规则 |
 | `src/view.mjs` | 控件事件、卡片、数量与空状态 |
 | `src/app.mjs` | 页面入口 |
+| `src/csv.mjs`、`src/export-controller.mjs`、`src/download.mjs` | CSV 转换、导出状态与浏览器下载 |
+| `docs/tasks/csv-export/` | CSV 实现、验证与交接记录 |
 | `scripts/dev.sh` | 启动、停止、重启和状态查询入口 |
 | `scripts/dev_server.py` | 本地静态服务、进程身份校验与运行记录 |
 | `tests/` | 筛选规则与服务生命周期检查 |
@@ -60,7 +67,7 @@ bash scripts/dev.sh stop
 node --test --test-reporter=spec tests/*.test.mjs
 ```
 
-当前包含 10 项筛选测试、4 项服务脚本集成测试和 2 项启动 Hook 脚本测试，脚本测试使用临时目录和独立端口，不占用正在使用的项目服务。
+当前共 27 项：10 项筛选测试、4 项服务脚本集成测试、2 项启动 Hook 脚本测试和 11 项 CSV 转换、导出状态与下载测试，脚本测试使用临时目录和独立端口，不占用正在使用的项目服务。
 
 页面另有 8 项状态检查，记录见 [城市筛选检查结果](docs/tasks/city-filter/verification.md)。
 
