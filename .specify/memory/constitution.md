@@ -1,50 +1,97 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report（本次修订审阅用，提交章程前移除此注释）
+版本变化：未采纳的占位模板 → 1.0.0（首次建立项目章程）
+原则变化：五个占位原则替换为：
+- I. 复用本地数据与统一筛选逻辑
+- II. 保持轻量与依赖有据
+- III. 业务逻辑与页面交互分别验证
+- IV. 行为、文档与测试同步
+- V. 保持协作与仓库约定
+新增章节：项目边界与运行约束、开发与验收流程、治理规则。
+移除章节：无，仅替换模板占位内容。
+同步影响：后续规格、计划与任务在运行时读取本章程；模板源文件不修改。
+待办占位：无。当前类别筛选任务不属于本次章程更新的实现范围。
+-->
+# 城市漫游 · 地点清单 Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. 复用本地数据与统一筛选逻辑
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+地点清单必须复用 `src/places.mjs` 的本地虚构样例与 `src/filter.mjs` 的筛选函数。
+页面及本地 MCP 等入口必须复用同一业务规则，不得各自复制筛选实现。
+扩展筛选时必须保留未被任务明确变更的既有规则：名称忽略首尾空白与英文大小写、
+城市精确匹配、条件取交集、保持样例顺序且不修改原始数据。
+类别等待实现能力必须依据任务规格实施，不得将任务文档中的目标当作已实现行为。
+统一规则使页面和扩展入口的结果一致，并使本地练习可重复验证。
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### II. 保持轻量与依赖有据
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+页面必须沿用现有 HTML、CSS、JavaScript 模块与样式约定，优先使用平台内置能力。
+新增依赖前必须在 `docs/tasks/` 对应任务计划中说明用途、现有能力无法满足的原因、
+备选方案及安装维护影响；不得仅为便利引入依赖。
+页面当前无 npm 依赖，可选 MCP 依赖保留在 `mcp/`，独立练习保持各自的依赖边界。
+必须使用本地样例，不得未经明确任务要求引入账号、外部 API 或数据库。
+具体任务中更严格的“不新增依赖”约束必须继续遵守。
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### III. 业务逻辑与页面交互分别验证
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+业务逻辑必须通过自动化测试验证输入、输出和边界，至少按受影响规则覆盖默认状态、
+条件组合、无结果、恢复条件以及数据不变性；预期结果必须来自行为要求。
+修改后必须运行 `node --test --test-reporter=spec tests/*.test.mjs`，记录实际结果。
+页面交互必须另行打开对应工作目录的页面，按任务完成条件执行真实输入、选择和点击，
+验证控件状态、结果数量、卡片、空提示、条件保留及清除行为。
+涉及布局时必须检查窄屏。函数测试或仅派发 DOM 事件不能代替完整交互与视觉检查。
+两类验证必须分别报告；未执行的检查明确标为未验证，不得用一类通过推断另一类通过。
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### IV. 行为、文档与测试同步
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+任何用户可见行为或公共接口规则的变化，必须在同一任务中同步更新相关测试和文档。
+任务规则、决策、计划、反馈、验证与交接资料必须保存到 `docs/tasks/` 对应目录。
+项目用途、功能说明或运行方式变化时必须同步 README；页面验收步骤变化时必须更新
+相关检查资料或项目检查 Skill。纯文档修订不得顺带修改业务实现。
+文档必须区分当前能力、计划能力和实际验证结果，避免让后续协作建立在错误基线上。
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### V. 保持协作与仓库约定
+
+开始前必须阅读 `README.md`、`AGENTS.md` 与当前任务说明，核对工作目录、分支和未提交改动。
+`main` 保留基础功能，任务必须在独立分支开发；切换前保存已有工作，不得覆盖其他修改。
+涉及多步实现时必须先保存实现与自动化测试计划；影响行为的方案分歧必须在实现前明确选择。
+必须沿用仓库现有结构，不得在子目录创建嵌套 Git 仓库。
+不得提交密钥、认证数据、本地服务状态、日志或其他本地运行产物。
+
+## 项目边界与运行约束
+
+页面代码位于 `src/`，默认展示杭州、南京、苏州的六个虚构地点。
+运行环境与命令以 README 为准：服务需要 Bash、Python 3.9+，测试需要 Node.js 22+。
+必须统一通过 `bash scripts/dev.sh start|stop|restart|status` 管理服务。
+默认页面入口为 `http://127.0.0.1:8764/`；指定 PORT 时每次服务操作必须使用相同端口。
+不同工作树必须使用不同端口，并核对页面和本地 MCP 实际指向的目录。
+不得把同一网址下其他分支或工作树的页面结果当作当前目录的验证结果。
+
+## 开发与验收流程
+
+1. 核对仓库状态，阅读约定和任务说明，确定目标、约束、影响范围与完成条件。
+2. 在多步实现前保存计划，逐项检查数据复用、依赖理由、行为兼容及两类验证安排。
+3. 按已明确的任务范围实施，同步受影响的业务测试、页面检查步骤和文档。
+4. 执行自动化测试，再独立操作当前目录对应的页面，按完成条件检查实际交互。
+5. 在任务验证或交接文档中记录工作目录、基线、变更范围、页面入口、命令与实际结果，
+   明确未验证事项、失败和待办；不得以旧记录代替本次证据。
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+本章程将项目现有协作约定落实为规格、计划、实施与验收的共同检查标准，
+与 `AGENTS.md`、README 和当前任务说明共同使用，不替代各文件的具体操作要求。
+若规则存在影响行为的冲突，必须先记录冲突并明确选择，再开展依赖该选择的实现。
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+修订章程时必须说明动机、受影响原则和迁移影响，核对现有代码及任务约束，
+更新版本与修订日期，并在相应任务资料中保留后续决策与验证记录。
+章程更新命令仅修改本文件；其他文档或模板若需调整，必须在相应后续任务中处理。
+版本遵循语义化版本：不兼容的原则删除或重定义升主版本，新增原则或实质扩展升次版本，
+不改变语义的措辞澄清升补丁版本。首次正式采纳为 1.0.0。
+
+每次计划与交付审查必须逐项核对核心原则。偏离原则时必须在实施前记录理由、替代方案
+及影响，并通过明确的任务决策或章程修订解决，不得默默绕过。
+提交前必须检查文档与实际验证一致，并移除文件顶部临时 Sync Impact Report。
+
+**Version**: 1.0.0 | **Ratified**: 2026-12-12 | **Last Amended**: 2026-12-12
