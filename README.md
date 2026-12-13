@@ -131,3 +131,7 @@ bash scripts/check-with-codex.sh
 - `prompts/v1.txt`、`prompts/v2.txt`：随 Git 保存的提示词版本
 - 配置统一读取仓库根目录 `.env`，该文件已被 `.gitignore` 排除；`.env.example` 仅提供空密钥模板
 - 独立虚拟环境在 `prompt-engineering/.venv/`，不会影响地点清单与 MCP 的依赖
+
+## 执行反馈与修复练习
+
+`loop-engineering/` 提供 CSV 转义缺陷起点、修复参考及 6 项独立验收，用同一组测试对照失败与修复结果，不改变页面代码，命令与 Codex 任务输入见 [练习说明](loop-engineering/README.md)。
