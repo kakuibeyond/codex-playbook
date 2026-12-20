@@ -135,3 +135,11 @@ bash scripts/check-with-codex.sh
 ## 执行反馈与修复练习
 
 `loop-engineering/` 提供 CSV 转义缺陷起点、修复参考及 6 项独立验收，用同一组测试对照失败与修复结果，不改变页面代码，命令与 Codex 任务输入见 [练习说明](loop-engineering/README.md)。
+
+## Harness 局部修复练习
+
+`harness-engineering/` 提供独立的 CSV 双引号转义缺陷起点，复用 `loop-engineering/csv.test.mjs` 的 6 项验收，保留原练习已完成的修改，详见 [练习说明](harness-engineering/README.md)。
+
+- `starter.mjs`：待修复的 `toCsv(records)`，初始预期 5 项通过、1 项失败
+- 固定检查：`CSV_MODULE=../harness-engineering/starter.mjs node --test --test-reporter=spec loop-engineering/csv.test.mjs`
+- 仅修改该练习模块，验收规则与页面代码保持原用途，修复后运行已有项目回归
